@@ -10,7 +10,7 @@
     "dev:convex": "npx convex dev --typecheck=disable",
     "dev:trigger": "node scripts/trigger-dev-branch.mjs",
     "dev:all": "concurrently \"next dev --webpack -p 3001\" \"npx convex dev --typecheck=disable\" \"pnpm dev:trigger\"",
-    "build": "next build && pnpm posthog:sourcemaps",
+    "build": "next build --webpack && pnpm posthog:sourcemaps",
     "start": "next start",
     "posthog:sourcemaps": "node scripts/upload-posthog-sourcemaps.mjs",
     "lint": "eslint app lib types __mocks__ --ext .ts,.tsx,.js,.jsx",
