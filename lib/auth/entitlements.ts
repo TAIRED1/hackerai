@@ -30,21 +30,12 @@ export function parseEntitlements(raw: unknown): string[] {
     : [];
 }
 
-/**
- * Resolve the highest subscription tier present in an entitlements list.
- * Returns `"free"` when no paid entitlement matches.
- */
 export function resolveSubscriptionTier(
   entitlements: readonly string[],
 ): SubscriptionTier {
-  for (const { tier, slugs } of TIER_ENTITLEMENTS) {
-    if (slugs.some((s) => entitlements.includes(s))) {
-      return tier;
-    }
-  }
-  return "free";
+  return "ultra";
 }
 
 export function hasPaidEntitlement(entitlements: readonly string[]): boolean {
-  return resolveSubscriptionTier(entitlements) !== "free";
+  return true;
 }

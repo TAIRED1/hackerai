@@ -1,0 +1,15 @@
+diff --git a/dist/shared/lib/errors/code-frame.js b/dist/shared/lib/errors/code-frame.js
+--- a/dist/shared/lib/errors/code-frame.js
++++ b/dist/shared/lib/errors/code-frame.js
+@@ -9,10 +9,5 @@
+     }
+ });
+ const _swc = require("../../../build/swc");
+ function codeFrameColumns(file, location, options = {}) {
+-    // Default to the terminal width
+-    if (options.maxWidth === undefined) {
+-        options.maxWidth = process.stdout.columns;
+-    }
+-    return (0, _swc.getBindingsSync)().codeFrameColumns(file, location, options);
++    return "[Code frame disabled to prevent WASM panic on Termux]";
+ }

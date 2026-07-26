@@ -27,9 +27,9 @@ export class CrossTabMutex {
 
   constructor(options: CrossTabMutexOptions = {}) {
     this.tabId =
-      typeof crypto !== "undefined"
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
         ? crypto.randomUUID()
-        : Math.random().toString(36).slice(2);
+        : Math.random().toString(36).slice(2) + Date.now().toString(36);
 
     this.lockKey = options.lockKey ?? DEFAULT_LOCK_KEY;
     this.lockTimeoutMs = options.lockTimeoutMs ?? DEFAULT_LOCK_TIMEOUT_MS;

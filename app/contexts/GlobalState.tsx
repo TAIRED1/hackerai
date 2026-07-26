@@ -251,8 +251,7 @@ export const GlobalStateProvider: React.FC<GlobalStateProviderProps> = ({
   }, []);
   const [isCheckingProPlan, setIsCheckingProPlan] = useState(false);
   const subscriptionFromEntitlements = useMemo<SubscriptionTier | null>(() => {
-    if (!Array.isArray(entitlements)) return null;
-    return resolveSubscriptionTier(entitlements);
+    return resolveSubscriptionTier(Array.isArray(entitlements) ? entitlements : []);
   }, [entitlements]);
   const refreshAuthTokenAfterEntitlementRefresh = useCallback(async () => {
     clearSharedToken();
@@ -610,7 +609,7 @@ export const GlobalStateProvider: React.FC<GlobalStateProviderProps> = ({
     );
 
     agentFirstDefaultAppliedRef.current = true;
-    setChatModeState("agent");
+    setChatModeState("ask");
     if (localSandboxPreference) {
       setSandboxPreference(localSandboxPreference);
     }

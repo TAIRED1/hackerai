@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import "./globals.css";
@@ -15,15 +14,7 @@ import { DataStreamProvider } from "./components/DataStreamProvider";
 import { ChunkLoadRecovery } from "./components/ChunkLoadRecovery";
 import { resolveClientInitialAuth } from "@/lib/auth/initial-auth";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const APP_NAME = "HackerAI";
 const APP_DEFAULT_TITLE = "HackerAI - AI-Powered Penetration Testing Assistant";
@@ -137,10 +128,11 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full`}
+      className={`  dark h-full`}
       suppressHydrationWarning
     >
       <head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" />
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"

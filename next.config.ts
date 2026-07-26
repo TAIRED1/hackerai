@@ -21,6 +21,13 @@ if (
 }
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["localhost:3001", "127.0.0.1:3001", "10.0.106.122", "10.0.106.122:3001"],
+  webpack: (config, { dev }) => {
+    if (dev) {
+      config.devtool = false;
+    }
+    return config;
+  },
   devIndicators: false,
   productionBrowserSourceMaps: posthogSourceMapsEnabled,
   typescript: {

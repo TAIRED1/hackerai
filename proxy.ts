@@ -9,6 +9,14 @@ import {
   isValidReferralCode,
 } from "@/lib/referrals/config";
 
+// Force Next.js to inject these secrets into the Edge runtime since authkit uses dynamic lookups
+const _forceEdgeEnv = [
+  process.env.WORKOS_API_KEY,
+  process.env.WORKOS_CLIENT_ID,
+  process.env.WORKOS_COOKIE_PASSWORD,
+];
+
+
 const AUTHKIT_BYPASS_PATHS = new Set([
   "/api/health/core",
   "/api/health/trigger-agent-mode",
@@ -42,10 +50,15 @@ const UNAUTHENTICATED_PATHS = new Set([
   "/manifest.json",
 ]);
 
-function getRedirectUri(): string | undefined {
+function getRedirectUri(request: NextRequest): string | undefined {
   if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}/callback`;
   }
+  
+  if (process.env.NODE_ENV === "development") {
+    return new URL("/callback", request.url).toString();
+  }
+  
   return undefined;
 }
 
@@ -222,7 +235,7 @@ export default async function proxy(request: NextRequest) {
   let authkitResult: Awaited<ReturnType<typeof authkit>>;
   try {
     authkitResult = await authkit(request, {
-      redirectUri: getRedirectUri(),
+      redirectUri: getRedirectUri(request),
       eagerAuth: true,
       onSessionRefreshError: ({ error }) => {
         if (isEndedSessionRefreshError(error)) {
