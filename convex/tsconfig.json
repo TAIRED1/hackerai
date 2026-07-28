@@ -8,8 +8,9 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "module": "ESNext",
-    "moduleResolution": "node",
-    "resolveJsonModule": true
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "noEmit": true
   },
   "include": ["./**/*"],
   "exclude": ["./__tests__"]

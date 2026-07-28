@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useConvexAuth } from "convex/react";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { ChatInput } from "../components/ChatInput";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -131,8 +132,12 @@ export default function Page() {
   } = useGlobalState();
   const { showPricing, handleClosePricing, pricingContext } =
     usePricingDialog(subscription);
-  const { isLoading, isAuthenticated } = useConvexAuth();
+  const { isLoading: isConvexLoading, isAuthenticated: isConvexAuthenticated } = useConvexAuth();
+  const { user, loading: isAuthKitLoading } = useAuth();
   const hasAuthHint = useHasAuthenticatedBefore();
+
+  const isEffectivelyAuthenticated = isConvexAuthenticated || !!user;
+  const isEffectivelyLoading = isConvexLoading || isAuthKitLoading;
 
   const { isMigrating, migrate } = usePentestgptMigration();
   const searchParams =
@@ -159,7 +164,7 @@ export default function Page() {
     return { initialSeats: seats, initialPlan: plan };
   }, [searchParams]);
 
-  if (isAuthenticated || (isLoading && hasAuthHint)) {
+  if (isEffectivelyAuthenticated || (isEffectivelyLoading && hasAuthHint)) {
     return (
       <>
         <AuthenticatedContent />
@@ -189,7 +194,7 @@ export default function Page() {
     );
   }
 
-  if (isLoading) {
+  if (isEffectivelyLoading) {
     return (
       <div className="h-full bg-background flex flex-col overflow-hidden">
         <div className="flex-1 flex items-center justify-center">

@@ -2,6 +2,7 @@
 
 import { Chat } from "../../../components/chat";
 import { useConvexAuth } from "convex/react";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import Loading from "@/components/ui/loading";
 import PricingDialog from "../../../components/PricingDialog";
 import { usePricingDialog } from "../../../hooks/usePricingDialog";
@@ -17,16 +18,20 @@ export default function Page(props: { params: Promise<{ id: string }> }) {
   const { subscription } = useGlobalState();
   const { showPricing, handleClosePricing, pricingContext } =
     usePricingDialog(subscription);
-  const { isLoading, isAuthenticated } = useConvexAuth();
+  const { isLoading: isConvexLoading, isAuthenticated: isConvexAuthenticated } = useConvexAuth();
+  const { user, loading: isAuthKitLoading } = useAuth();
   const hasAuthHint = useHasAuthenticatedBefore();
 
-  const shouldRenderChat = isAuthenticated || (isLoading && hasAuthHint);
+  const isEffectivelyAuthenticated = isConvexAuthenticated || !!user;
+  const isEffectivelyLoading = isConvexLoading || isAuthKitLoading;
+
+  const shouldRenderChat = isEffectivelyAuthenticated || (isEffectivelyLoading && hasAuthHint);
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!isEffectivelyLoading && !isEffectivelyAuthenticated) {
       router.replace("/");
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isEffectivelyAuthenticated, isEffectivelyLoading, router]);
 
   return (
     <>
