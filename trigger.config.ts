@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 import { defineConfig } from "@trigger.dev/sdk";
-import { additionalPackages } from "@trigger.dev/build/extensions/core";
+import { additionalPackages, syncEnvVars } from "@trigger.dev/build/extensions/core";
 
 if (process.env.NODE_ENV !== "production") {
   config({ path: ".env.local" });
@@ -36,6 +36,24 @@ export default defineConfig({
     extensions: [
       additionalPackages({
         packages: ["node-pty", "sharp"],
+      }),
+      syncEnvVars(async () => {
+        const envKeys = [
+          "CONVEX_DEPLOYMENT",
+          "NEXT_PUBLIC_CONVEX_URL",
+          "NEXT_PUBLIC_CONVEX_SITE_URL",
+          "WORKOS_API_KEY",
+          "WORKOS_CLIENT_ID",
+          "WORKOS_COOKIE_PASSWORD",
+          "OPENROUTER_API_KEY",
+          "CONVEX_SERVICE_ROLE_KEY",
+          "E2B_API_KEY",
+          "PERPLEXITY_API_KEY",
+          "JINA_API_KEY",
+        ];
+        return envKeys
+          .filter((name) => process.env[name])
+          .map((name) => ({ name, value: process.env[name]! }));
       }),
     ],
   },
