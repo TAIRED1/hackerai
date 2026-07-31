@@ -1033,8 +1033,8 @@ export const getMessagesByChatId = query({
       // Handle chat access errors gracefully - return empty results without logging
       if (
         error instanceof ConvexError &&
-        (error.data?.code === "CHAT_NOT_FOUND" ||
-          error.data?.code === "CHAT_UNAUTHORIZED")
+        (getConvexErrorCode(error.data) === "CHAT_NOT_FOUND" ||
+          getConvexErrorCode(error.data) === "CHAT_UNAUTHORIZED")
       ) {
         return {
           page: [],
